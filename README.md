@@ -515,7 +515,10 @@ Mount a volume at `/data` to keep the benchmark's recordings, clips and runs, an
 (`--build-arg TRAINING=true`: see Fine-tuning).
 
 `render.yaml` is a Render Blueprint for the same image: **New → Blueprint**, pick this repository,
-then copy the generated `API_TOKEN` from the service's **Environment** tab. A 1 GB disk at `/data` keeps
+then copy the generated `API_TOKEN` from the **audio-transcript-secrets** environment group (Render's Environment
+Groups): the dashboard needs it as `TRANSCRIPT_SERVICE_API_KEY`. The token is kept in that group, not on the service, so
+deleting the service and creating it again from the Blueprint keeps the same token (keep the group when you delete
+the service). A 1 GB disk at `/data` keeps
 the benchmark set across deploys. To change model size, edit `WHISPER_MODEL` in `render.yaml` and push;
 it's passed to the Docker build, like `BENCHMARK_MODELS`. On the 512 MB starter plan, comparing a second
 model next to whisper-tiny.en may run out of memory: use `standard` for benchmarks with whisper-base.en or larger.

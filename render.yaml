@@ -87,9 +87,10 @@ services:
       - key: KV_CACHE
         value: "true"
 
-      # --- Access control ---
-      - key: API_TOKEN
-        generateValue: true
+      # --- Access control: API_TOKEN is in the environment group below (bottom of this file), so it stays the
+      # same when this service is deleted and created again from the Blueprint, and the dashboard's
+      # TRANSCRIPT_SERVICE_API_KEY keeps matching. A value set on the service itself wins over the group's.
+      - fromGroup: audio-transcript-secrets
 
       # --- Upload and worker limits ---
       - key: MAX_UPLOAD_MB
@@ -100,3 +101,11 @@ services:
         value: "1"
       - key: MAX_QUEUE_SIZE
         value: "20"
+
+envVarGroups:
+  # Kept in the Render workspace apart from the service (keep it when you delete the service). The dashboard
+  # (podcast-search) needs this value as TRANSCRIPT_SERVICE_API_KEY: copy it from here once.
+  - name: audio-transcript-secrets
+    envVars:
+      - key: API_TOKEN
+        generateValue: true
